@@ -197,8 +197,8 @@ app.get("/api/web3compass/search", async (req, res, next) => {
       searchUrl: result.searchUrl,
       results: result.results,
       meta: {
-        mode: "web3compass-live",
-        engine: "web3compass",
+        mode: "dlookai-live",
+        engine: "dlookai",
         title: result.title,
         returned: result.resultCount,
         page: result.meta.page,

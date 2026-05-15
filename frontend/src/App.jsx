@@ -31,14 +31,14 @@ export default function App() {
       const url = buildSearchUrl(searchQuery, searchPage);
       console.debug("fetchSearch ->", { url, searchQuery, searchPage });
       const response = await fetch(url, { cache: "no-store" });
-      if (!response.ok) throw new Error("Web3Compass search unavailable");
+      if (!response.ok) throw new Error("DLookAI search unavailable");
 
       const data = await response.json();
       console.debug("fetchSearch response meta ->", data.meta);
       const apiResults = Array.isArray(data.results) ? data.results : [];
 
       setResults(apiResults);
-      setError(apiResults.length ? "" : `No live Web3Compass results found for "${searchQuery}".`);
+      setError(apiResults.length ? "" : `No live DLookAI results found for "${searchQuery}".`);
 
       setMeta({
         ...(data.meta || {}),
@@ -50,7 +50,7 @@ export default function App() {
         mode: "frontend-error",
         activeQuery: searchQuery
       });
-      setError("Running in demo mode. Start the backend to enable live Web3Compass search.");
+      setError("Running in demo mode. Start the backend to enable live DLookAI search.");
     } finally {
       setLoading(false);
     }
@@ -97,7 +97,7 @@ export default function App() {
         <p className="badge">DLook AI</p>
         <h1>AI + Web3 Search Engine</h1>
         <p>
-          Live Web3Compass results today. AI ranking comes next.
+          Live DLookAI results today. AI ranking comes next.
         </p>
       </header>
 

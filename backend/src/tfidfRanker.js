@@ -7,7 +7,8 @@ function tokenize(text) {
   if (!text) return [];
   return text
     .toLowerCase()
-    .replace(/[^\w\s]/g, '')
+    // Treat punctuation as separators so 'home-grown' -> ['home','grown']
+    .replace(/[^\w\s]/g, ' ')
     .split(/\s+/)
     .filter(t => t.length > 0);
 }
@@ -102,10 +103,17 @@ function rankResults(results, query) {
     return a.originalIndex - b.originalIndex;
   });
 
-  // Remove temporary fields and return
+  // Normalize relevance scores to a 0-1 range for UI/consumers
+  const maxScore = Math.max(...scoredResults.map(r => r.relevanceScore), 0);
+
+  // Remove temporary fields and attach normalized `score` (0-1)
   return rankedResults.map(r => {
     const { originalIndex, ...result } = r;
-    return result;
+    const normalized = maxScore > 0 ? Number((result.relevanceScore / maxScore).toFixed(3)) : 0;
+    return {
+      ...result,
+      score: normalized
+    };
   });
 }
 

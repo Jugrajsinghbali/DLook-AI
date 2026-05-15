@@ -10,7 +10,8 @@ function normalizeText(value) {
 function buildSearchUrl(term, page = 1, take = 10) {
   const normalizedTerm = normalizeText(term);
   const safePage = Math.max(1, Math.floor(Number(page) || 1));
-  const safeTake = Math.max(1, Math.floor(Number(take) || 10));
+  // Upstream API enforces a minimum 'take' value; ensure we request at least 10
+  const safeTake = Math.max(10, Math.floor(Number(take) || 10));
 
   return `${WEB3COMPASS_API_BASE}/search?query=${encodeURIComponent(normalizedTerm)}&page=${safePage}&take=${safeTake}`;
 }
@@ -45,7 +46,7 @@ async function searchWeb3Compass(term, limit = 10, page = 1) {
     return {
       query: normalizedTerm,
       searchUrl: null,
-      title: "Web3 Compass",
+      title: "DLookAI",
       resultCount: 0,
       results: []
     };
@@ -72,10 +73,11 @@ async function searchWeb3Compass(term, limit = 10, page = 1) {
   // Update score field to show relevance score (already calculated by rankResults)
   const finalResults = rankedResults.map(result => ({
     ...result,
-    score: result.relevanceScore
+    // Prefer the normalized `score` from the ranker; fall back to raw relevanceScore or 0
+    score: Number(result.score ?? result.relevanceScore ?? 0)
   }));
 
-  const title = `${normalizedTerm} - Web3 Compass`;
+  const title = `${normalizedTerm} - DLookAI`;
 
   return {
     query: normalizedTerm,
